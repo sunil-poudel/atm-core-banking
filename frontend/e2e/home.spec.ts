@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Home Page & Shell Navigation', () => {
   test('renders home page with title, portals, and responsive design', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Frontend|ATM Core Banking/i);
+    await expect(page).toHaveTitle(/ATM Core Banking/i);
 
     const heading = page.locator('h1.hero-title');
     await expect(heading).toContainText('ATM Core Banking System');
