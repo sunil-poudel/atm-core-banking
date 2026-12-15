@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    hikari:
+      auto-commit: false
+      maximum-pool-size: 30
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+cbs:
+  jwt:
+    secret: v9y$B&E)H@MbQeThWmZq4t7w!z%C*F-JaNdRfUjXn2r5u8x/A?D(G+KbPeShVkYp
+    access-token-expiration-seconds: 900
+    refresh-token-expiration-seconds: 604800
+  master:
+    encryption-key: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef

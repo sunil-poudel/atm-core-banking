@@ -1,0 +1,54 @@
+# Maven & Build outputs
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.cache/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+test-results/
+playwright-report/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+secrets/
+
+# IDE / Editor
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*.swo
+*~
+
+# System & Logs
+*.log
+logs/
+.DS_Store
+Thumbs.db

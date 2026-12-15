@@ -1,0 +1,37 @@
+-- V15__aml_and_compliance.sql
+CREATE TABLE aml_alert (
+    id BIGSERIAL PRIMARY KEY,
+    alert_reference VARCHAR(64) NOT NULL UNIQUE,
+    customer_id BIGINT NOT NULL REFERENCES customer(id),
+    account_id BIGINT REFERENCES account(id),
+    alert_type VARCHAR(64) NOT NULL, -- CTR_THRESHOLD, STRUCTURING_PATTERN, VELOCITY_BREACH, SANCTIONS_MATCH
+    severity VARCHAR(16) NOT NULL DEFAULT 'MEDIUM', -- LOW, MEDIUM, HIGH, CRITICAL
+    trigger_details JSONB NOT NULL,
+    business_date DATE NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'OPEN', -- OPEN, UNDER_REVIEW, ESCALATED, CLOSED_FALSE_POSITIVE, SAR_FILED
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE aml_case (
+    id BIGSERIAL PRIMARY KEY,
+    case_reference VARCHAR(64) NOT NULL UNIQUE,
+    aml_alert_id BIGINT NOT NULL REFERENCES aml_alert(id),
+    assigned_officer_id BIGINT REFERENCES staff_user(id),
+    status VARCHAR(32) NOT NULL DEFAULT 'INVESTIGATING', -- INVESTIGATING, ESCALATED, SAR_FILED, CLOSED_NO_ACTION
+    investigation_notes TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    closed_at TIMESTAMPTZ
+);
+
+CREATE TABLE ctr_record (
+    id BIGSERIAL PRIMARY KEY,
+    transaction_reference VARCHAR(64) NOT NULL UNIQUE,
+    customer_id BIGINT NOT NULL REFERENCES customer(id),
+    cash_amount BIGINT NOT NULL,
+    transaction_type VARCHAR(16) NOT NULL, -- DEPOSIT, WITHDRAWAL
+    business_date DATE NOT NULL,
+    filed_status VARCHAR(32) NOT NULL DEFAULT 'GENERATED', -- GENERATED, FILED, ARCHIVED
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_aml_alert_status ON aml_alert(status);
